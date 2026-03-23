@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 26 100% 98%;
+    --foreground: 24 18% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 18% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 18% 8%;
+    --primary: 0 0% 6%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 24 100% 96%;
+    --secondary-foreground: 24 18% 8%;
+    --muted: 24 52% 96%;
+    --muted-foreground: 20 10% 40%;
+    --accent: 24 73% 95%;
+    --accent-foreground: 24 18% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 24 35% 88%;
+    --input: 24 35% 88%;
+    --ring: 0 0% 6%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at top left, rgba(251, 146, 60, 0.16), transparent 28%),
+      radial-gradient(circle at center right, rgba(255, 237, 213, 0.85), transparent 30%),
+      linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,247,237,0.96) 100%);
+  }
+}
+
+@layer components {
+  .prose {
+    color: var(--foreground);
+    max-width: none;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .prose h1 {
+    font-size: 2rem;
+  }
+
+  .prose h2 {
+    font-size: 1.5rem;
+  }
+
+  .prose h3 {
+    font-size: 1.25rem;
+  }
+
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .rich-editor:empty:before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+  }
+
+  .rich-editor p {
+    margin-bottom: 0.75rem;
+  }
+
+  .rich-editor ul,
+  .rich-editor ol {
+    margin-left: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+}
